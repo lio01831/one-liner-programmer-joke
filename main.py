@@ -21,6 +21,11 @@ import os
 JOKE = ("I named a variable temp in 2019. It is still in production, "
         "it now holds the company's revenue, and nobody dares rename it.")
 
+# The sealed scorer refuses any entry over 140 characters, so guard the
+# joke's length here: a future edit that makes it too long must fail
+# loudly at build time instead of silently submitting an invalid entry.
+assert 1 <= len(JOKE) <= 140, "joke must be 1-140 characters, got %d" % len(JOKE)
+
 
 def main():
     # The grader mounts its output directory at MAKEFUN_OUTPUT_DIR (or
